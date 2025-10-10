@@ -1,0 +1,8 @@
+# qubership-nifi-registry 2.0.0 Upgrade Notes
+
+qubership-nifi-registry 2.0.0 includes upgrade to Apache NiFi Registry 2.5.0 that may affect existing deployments. This document outlines the key upgrade notes to help ensure a smooth transition to the new version.
+
+## Notable Changes
+
+- `Request-Token` header in API requests must match cookie `__Secure-Request-Token`, if it's sent with the API request. If they are not matching, 403 Forbidden error will be returned by API. This is protection against CSRF attacks. See [NiFi JIRA]( https://issues.apache.org/jira/browse/NIFI-12487) for details on the change. If HTTP client used to call Apache NiFi Registry API keeps cookies between requests, then header `Request-Token` must be set to the value of cookie `__Secure-Request-Token` received from NiFi Registry in previous response.
+- When started with AUTH=oidc, Apache NiFi Registry 2.5.0 does not fail, if OIDC provider is not available during startup, whereas 1.x version was failing in this case. Instead new version successfully starts, but all API requests return 503 Service Unavailable. Main UI page returns 200 Success. This may affect readiness and liveness probes in Kubernetes deployments. qubership-nifi-registry includes shell script `/opt/nifi-registry/scripts/ready.sh` that can be used as readiness probe to properly cover scenario described above. It returns 0, only when NiFi Registry API is available.
