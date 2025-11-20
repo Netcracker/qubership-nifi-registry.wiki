@@ -1,1 +1,11 @@
 Welcome to the qubership-nifi-registry wiki!
+
+# Versions mapping
+
+Table below provides version mapping between qubership-nifi-registry versions and Apache NiFi Registry versions. 
+
+| qubership-nifi-registry version | Apache NiFi Registry version |
+|---------------------------------|------------------------------|
+| 1.x.x                           | 1.28.1                       |
+| 2.0.0                           | 2.5.0                        |
+| 2.1.0                           | 2.6.0                        |
