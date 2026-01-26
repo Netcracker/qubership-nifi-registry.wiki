@@ -8,4 +8,5 @@ Table below provides version mapping between qubership-nifi-registry versions an
 |---------------------------------|------------------------------|
 | 1.x.x                           | 1.28.1                       |
 | 2.0.0                           | 2.5.0                        |
-| 2.1.0                           | 2.6.0                        |
+| 2.1.x                           | 2.6.0                        |
+| 2.2.x                           | 2.7.2                        |
