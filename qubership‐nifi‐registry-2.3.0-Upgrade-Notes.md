@@ -33,6 +33,8 @@ When upgrading an existing Spring Boot-based Consul application to use `qubershi
 <dependency>
     <groupId>org.qubership.nifi</groupId>
     <artifactId>qubership-nifi-registry-consul-templates</artifactId>
-    <version>2.3.0</version>
+    <version>2.3.1</version>
 </dependency>
 ```
+
+Note: `qubership-nifi-registry-consul-templates` version 2.3.0 has broken pom.xml, 2.3.1 is recommended to be used instead.
